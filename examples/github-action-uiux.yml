@@ -1,0 +1,24 @@
+# Copy file này thành .github/workflows/uiux.yml trong project đích
+# để chạy pan-uiux repo-scan trên mọi PR (cần pan-uiux đã install/copy scripts).
+#
+# Cách dùng: sau khi `bash tools/install.sh /path/to/project`,
+# copy scripts/ pan-uiux vào repo (hoặc checkout pan-uiux như submodule),
+# rồi uncomment workflow này.
+
+# name: pan-uiux-scan
+# on:
+#   pull_request:
+#   push:
+#     branches: [main]
+# jobs:
+#   uiux:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - name: Run pan-uiux repo-scan
+#         run: |
+#           # nếu scripts nằm ở .pan-uiux/scripts (minimal install):
+#           bash .pan-uiux/scripts/repo-scan.sh . || true   # warn-only trước
+#           # siết dần: bỏ || true khi team quen rules
+#       - name: Run test suite pan-uiux (nếu có scripts/)
+#         run: bash tests/run-tests.sh || true

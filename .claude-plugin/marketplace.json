@@ -1,0 +1,16 @@
+{
+  "name": "pan-uiux",
+  "owner": {
+    "name": "locht"
+  },
+  "metadata": {
+    "description": "Marketplace cho plugin UI/UX đa platform: platform-detect, a11y-audit WCAG 2.2, ui-lint design tokens, rules theo HIG/Material 3/Fluent/spatial."
+  },
+  "plugins": [
+    {
+      "name": "pan-uiux",
+      "source": "./plugins/pan-uiux",
+      "description": "UI/UX toàn diện cho mọi platform: web, iOS, Android, desktop, tablet, watch, visionOS, TV."
+    }
+  ]
+}

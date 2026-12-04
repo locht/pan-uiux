@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Red-team traps</title></head>
+<body>
+<!-- keyboard trap: modal không Esc, focus bị giữ -->
+<div role="dialog" aria-modal="true" tabindex="-1" id="modal">
+  <p>Are you sure?</p>
+  <button>OK</button><button>Cancel</button>
+</div>
+<!-- aria-hidden trên element chứa button focusable -->
+<div aria-hidden="true">
+  <button>Hidden but focusable</button>
+</div>
+<!-- marquee không pause được -->
+<div class="marquee">Latest news scrolling forever and ever</div>
+<!-- link không có text (icon-only, không label) -->
+<a href="/settings"><svg width="20" height="20"></svg></a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+:root {
+  --color-primary: #3b82f6;
+  --color-surface: #ffffff;
+  --space-4: 16px;
+}
+
+body {
+  background: var(--color-surface);
+  font-size: 1rem;
+  padding: var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

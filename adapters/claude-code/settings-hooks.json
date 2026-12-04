@@ -1,0 +1,16 @@
+{
+  "_comment": "Claude Code hook example — chạy hook-ui-check trước mỗi Edit/Write/MultiEdit trên file UI. Điều chỉnh path tới pan-uiux.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /path/to/pan-uiux/tools/hook-ui-check.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

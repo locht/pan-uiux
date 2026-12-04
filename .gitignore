@@ -1,0 +1,12 @@
+# pan-uiux repo .gitignore
+.DS_Store
+*.log
+node_modules/
+__pycache__/
+*.pyc
+# KHÔNG ignore file UI mẫu trong tests/fixtures — chúng cố ý chứa pattern xấu
+# Generated bởi tools/sync.sh / install.sh — tái tạo bất cứ lúc nào, không commit
+.pan-uiux/
+.pan-security/
+plugins/
+CLAUDE.md

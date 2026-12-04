@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# pan-uiux: pre-commit hook — chạy a11y-audit + ui-lint trên staged UI files
+# Cài: cp tools/git-hooks/pre-commit .git/hooks/ && chmod +x .git/hooks/pre-commit
+set -u
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+SCRIPTS="$ROOT/.pan-uiux/scripts"
+[ -d "$SCRIPTS" ] || SCRIPTS="$ROOT/scripts"
+[ -d "$SCRIPTS" ] || { echo "pan-uiux: không tìm thấy scripts — bỏ qua"; exit 0; }
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM | \
+  grep -iE '\.(html?|jsx|tsx|vue|svelte|css|scss|less|swift|kt|dart)$' || true)
+[ -z "$STAGED" ] && exit 0
+
+TMPD=$(mktemp -d)
+trap 'rm -rf "$TMPD"' EXIT
+for f in $STAGED; do
+  [ -f "$ROOT/$f" ] && cp "$ROOT/$f" "$TMPD/$(basename "$f")"
+done
+
+FAIL=0
+OUT=$(bash "$SCRIPTS/a11y-audit.sh" "$TMPD" 2>&1); RC1=$?
+OUT2=$(bash "$SCRIPTS/ui-lint.sh" "$TMPD" 2>&1); RC2=$?
+
+printf '%s\n%s\n' "$OUT" "$OUT2" | grep -E 'BLOCK|🔴' >/dev/null && FAIL=1
+
+if [ $FAIL -eq 1 ]; then
+  echo "❌ pan-uiux pre-commit: có BLOCK trong UI files staged:"
+  printf '%s\n%s\n' "$OUT" "$OUT2" | grep -E 'BLOCK'
+  echo ""
+  echo "Fix hoặc bypass: git commit --no-verify (ghi lý do trong commit msg)"
+  exit 1
+fi
+echo "✅ pan-uiux pre-commit: UI files pass (warn xem bằng tay nếu cần)"
+exit 0

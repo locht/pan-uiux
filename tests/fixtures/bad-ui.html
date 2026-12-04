@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Bad UI</title>
+<style>
+body { font-size: 10px; }
+.small { font-size: 11px; color: #fff; background: #eee; }
+.box { width: 1400px; position: fixed; bottom: 0; z-index: 99999; }
+.card { color: #aabbcc; }
+.anim { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.override { color: red !important; }
+</style>
+</head>
+<body>
+<img src="logo.png">
+<div onclick="go()">Click me</div>
+<div role="button">Not keyboard accessible</div>
+<input placeholder="Enter your email">
+<span tabindex="3">bad order</span>
+<input autofocus>
+<video src="ad.mp4"></video>
+<button style="color: #ff0000; width: 200px;">Go</button>
+</body>
+</html>

@@ -1,0 +1,11 @@
+// !$*UTF8*$!
+{
+	objects = {
+		BB00000000000000000001 = {
+			isa = PBXNativeTarget;
+			name = WatchApp;
+		};
+	};
+}
+// SDKROOT = watchos9.0
+// WKInterfaceController supported

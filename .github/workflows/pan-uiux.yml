@@ -1,0 +1,17 @@
+# CI: chạy pan-uiux test suite trên mọi push/PR
+name: pan-uiux-tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run scanner test suite
+        run: bash tests/run-tests.sh
+      - name: Self-scan (repo-scan trên chính repo — warn-only vì fixtures cố tình xấu)
+        run: bash scripts/repo-scan.sh . || true
+      - name: Shellcheck (nếu có)
+        run: shellcheck scripts/*.sh tools/*.sh tools/git-hooks/* tests/*.sh 2>/dev/null || echo "shellcheck không cài — bỏ qua"
