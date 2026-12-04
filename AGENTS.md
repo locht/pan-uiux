@@ -83,3 +83,16 @@ Trước khi viết/sửa UI và trước khi kết thúc task có ghi file:
   — KHÔNG sửa tay bản copy.
 - Khi thêm rule mới: sửa file này + file tương ứng trong `rules/`,
   cập nhật `references/` nếu cần, chạy `tools/sync.sh`, chạy `tests/`.
+
+## Release (cho maintainer/agent)
+
+- `VERSION` là source of truth duy nhất của version — KHÔNG sửa tay
+  `plugin.json` hay version rải rác.
+- Khi user yêu cầu release/tag mới: chạy `bash tools/release.sh`
+  (tự patch), `bash tools/release.sh minor|major`, hoặc
+  `bash tools/release.sh vX.Y.Z` cho version cụ thể.
+  Script tự: bump VERSION → `sync.sh` regenerate bản copy →
+  commit `release vX.Y.Z` → tag `vX.Y.Z` → push master + tag.
+- `--dry-run` để xem trước mà không commit/push.
+- User yêu cầu "xóa history git": `rm -rf .git && git init -b master`,
+  commit 1 lần, force-push (phải hỏi user trước vì là lệnh hủy diệt).
